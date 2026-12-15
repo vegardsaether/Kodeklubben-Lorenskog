@@ -87,11 +87,12 @@
     <ul>
       <li>Vi har tidligere brukt både Makecode og Edublocks til å kontrollere bilen med en kontroller over radio.
       <li>I kveld skal vi vise hvordan vi kan bruke   <a href="https://en.vittascience.com/" target="_blank"> Vittascience</a> til å kjøre bilen!</li>
-      <li>Fordeler med Vittascience er blant annet at
-        * du ser og kan redigere i både kodene og blokkene, 
-        * du skal kunne bruke nettbrett gjennom bluetooth (ikke testet),
-        * bitbotXL- er en av hovedgrensesnittene i systemet for koding. Det betyr at vi ikke trenger noen utvidelse!
-        * det er et stort antall andre kodemuligheter. ;)
+      <li>Fordeler med Vittascience er blant annet at:</li>
+      <li>  * du ser og kan redigere i både kodene og blokkene,</li> 
+      <li>  * du skal kunne bruke nettbrett gjennom bluetooth (ikke testet),</li>
+      <li>  * bitbotXL- er en av hovedgrensesnittene i systemet for koding. Det betyr at vi ikke trenger noen utvidelse!</li>
+      <li>  * du kan simulere flere micro:bits som snakker sammen!</li>
+      <li>  * det er et stort antall andre kodemuligheter. ;)</li>
       <li>🧩 Husk at <strong>fargen på blokkene</strong> kan hjelpe deg med å se hvor de finnes.</li>
     </ul>
   </div>
@@ -126,58 +127,38 @@
   <hr>
 
   <div>
-    <h2>Løsningsforslag MicroPython 🐍</h2>
+    <h2>Løsningsforslag</h2>
     <h3>Sender (Kontroller)</h3>
-    <pre>from BitBotXL import *
+    <pre>
+```
 from microbit import *
+import radio
 
 radio.on()
-radio.config(channel=1)
+
+radio.config(channel = 1, power = 6, length = 32, group=0)
 display.show(Image.TARGET)
 
 while True:
   tilt_x = accelerometer.get_x()
   tilt_y = accelerometer.get_y()
-  if tilt_y &lt; -300:
-    radio.send("FRAM")
+  if tilt_y < -300:
+    radio.send('FRAM')
     display.show(Image.ARROW_N)
-  elif tilt_y &gt; 300:
-    radio.send("BAK")
+  elif tilt_y > 300:
+    radio.send('BAK')
     display.show(Image.ARROW_S)
-  elif tilt_x &lt; -300:
-    radio.send("VENSTRE")
+  elif tilt_x < -300:
+    radio.send('VENSTRE')
     display.show(Image.ARROW_W)
-  elif tilt_x &gt; 300:
-    radio.send("HOYRE")
+  elif tilt_x > 300:
+    radio.send('HOYRE')
     display.show(Image.ARROW_E)
   else:
-    radio.send("STOPP")
+    radio.send('STOPP')
     display.show(Image.CHESSBOARD)
-  sleep(100)</pre>
-
-    <h3>Mottaker (Bil)</h3>
-    <pre>import radio
-from microbit import *
-from BitBotXL import *
-
-radio.on()
-radio.config(channel=1)
-display.show(Image.HAPPY)
-robot = bitBotXL()
-
-while True:
-  mottak = radio.receive()
-  if mottak is not None:
-    if mottak == "FRAM":
-      robot.forward(600)
-    elif mottak == "BAK":
-      robot.backward(600)
-    elif mottak == "VENSTRE":
-      robot.left(400)
-    elif mottak == "HOYRE":
-      robot.right(400)
-    elif mottak == "STOPP":
-      robot.stop(brake=False)</pre>
+  sleep(100)```
+  </pre>
   </div>
 
 </body>
