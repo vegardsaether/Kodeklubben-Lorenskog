@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <title>Lørenskog Kodeklubb</title>
+</head>
+<body>
+
+  <div>
+    <h1>Velkommen til Kodeklubben i Lørenskog! 🚀</h1>
+    <h2>5. november og 18. november</h2>
+    <p><strong>Veiledere:</strong></p>
+    <ul>
+      <li>👨‍🏫 Vegard Sæther</li>
+      <li>👩‍🏫 Vivana Sortland</li>
+      <li>👨‍🏫 Salam Haider</li>
+      <li>👨‍🏫 Talha Aker</li>
+      <li>👨‍🏫 Junaid Hussain</li>
+      <li>👩‍🏫 Fatemeh Rad</li>
+      <li>👨‍🏫 Behnam Sadeghzadeh</li>      
+    </ul>
+  </div>
+
+  <hr>
+
+  <div>
+    <h2>Praktisk info 🛠️</h2>
+    <h3>📅 Når?</h3>
+    <p>Én onsdag og én torsdag i måneden (Kl. 18:00 - 19:30)</p>
+
+    <h3>📍 Hvor?</h3>
+    <p>Her på Lørenskog bibliotek!</p>
+
+    <h3>💻 Hva trenger du?</h3>
+    <p>Egen PC med USB A-utgang </p>
+
+  </div>
+
+  <hr>
+
+  <div>
+    <h2>Hva er programmering? 🤔</h2>
+    <h3>📝 Å gi instruksjoner</h3>
+    <p>Programmering handler rett og slett om å gi datamaskinen en oppskrift på hva den skal gjøre.</p>
+
+    <h3>🤖 Datamaskiner...</h3>
+    <p>...gjør <em>nøyaktig</em> det vi ber dem om – verken mer eller mindre.</p>
+  </div>
+
+  <hr>
+
+  <div>
+    <h2>Tekst vs. Blokk 💻</h2>
+    <h3>📄 Tekstprogrammering</h3>
+    <pre>while True:
+    print("Hei, Lørenskog!")</pre>
+    <ul>
+      <li>🚀 Ubegrensede muligheter!</li>
+      <li>❌ Men lett å gjøre skrivefeil</li>
+      <li>❌ Mye syntaks å huske</li>
+    </ul>
+
+    <h3>🧩 Blokkprogrammering</h3>
+    <ul>
+      <li>Puslespillbrikker på skjermen! 🧩</li>
+      <li>Ingen skrivefeil eller glemte tegn! 🎯</li>
+      <li>Fokus på logikken, ikke tastingen! 🔥</li>
+    </ul>
+  </div>
+
+  <hr>
+
+  <div>
+    <h2>Slik fungerer blokker 🧩</h2>
+    <ul>
+      <li><strong>⚡ Hendelser (Events):</strong> <em>"Når knapp A trykkes..."</em></li>
+      <li><strong>🎬 Handlinger (Actions):</strong> <em>"...kjør til høyre."</em></li>
+      <li><strong>🔄 Løkker (Loops):</strong> <em>"...gjenta dette for alltid!"</em></li>
+    </ul>
+  </div>
+
+  <hr>
+
+  <div>
+    <h2>Hva skal vi bruke i dag? 🛠️</h2>
+    <h3>Vittascience / micro:bit / bit:bot ⚡</h3>
+    <ul>
+      <li>🏎️ Vi skal kontrollere bilen med en kontroller over radio!</li>
+      <li>🧩 Husk at <strong>fargen på blokkene</strong> kan hjelpe deg med å se hvor de finnes.</li>
+    </ul>
+  </div>
+
+  <hr>
+
+  <div>
+    <h2>Overføre koden til micro:bit 🔌</h2>
+    <p>Når blokkene er lagt opp kan du overføre koden til micro:bit:</p>
+    <ol>
+      <li><strong>Koble til USB-ledningen 🔌:</strong> Plugg USB A-ledningen inn i PC-en og micro-USB-enden i micro:biten. Pass på å sette ledningen forsiktig og riktig vei!</li>
+      <li><strong>Last ned og sammenkoble (Pair) 📥:</strong> Trykk knappen <strong>"Last ned"</strong>, <strong>"Neste"</strong> og <strong>"Pair"</strong> i MakeCode, deretter <strong>"Last ned"</strong>. (Alternativt: flytt fila manuelt over).</li>
+      <li><strong>Sett i Bitbot 🏎️:</strong> Sett micro:bit inn i bitbot-bilen. ⚠️ <em>Husk at bilen bør være avslått før du setter den inn.</em></li>
+    </ol>
+  </div>
+
+  <hr>
+
+  <div>
+    <h2>Oppgave: Radiostyrt bil! 🎯</h2>
+    <p>Når vi skal lage en radiostyrt bil trenger vi to micro:bits: En kontroller og en som sitter i bilen.</p>
+    <ol>
+      <li>Men... denne gangen skal vi bruke denne adressen: <a href="https://edublocks.org">https://edublocks.org</a> 🔗</li>
+      <li>Opprett nytt prosjekt (kall det hva du vil) ➕ Her er det viktig at du velger mode: <strong>"Micro:bit"</strong>. Velg type <strong>"Blocks"</strong>.</li>
+      <li>Legg til utvidelsen: <strong>Bitbot</strong> 📦</li>
+      <li>Sett opp ett prosjekt for senderen og ett for mottakeren.</li>
+    </ol>
+    <h3>Klar, ferdig... KOD! 🚀</h3>
+    <p><strong>Spør oss veiledere hvis du sitter fast! 💡</strong></p>
+  </div>
+
+  <hr>
+
+  <div>
+    <h2>Løsningsforslag MicroPython 🐍</h2>
+    <h3>Sender (Kontroller)</h3>
+    <pre>from BitBotXL import *
+from microbit import *
+
+radio.on()
+radio.config(channel=1)
+display.show(Image.TARGET)
+
+while True:
+  tilt_x = accelerometer.get_x()
+  tilt_y = accelerometer.get_y()
+  if tilt_y &lt; -300:
+    radio.send("FRAM")
+    display.show(Image.ARROW_N)
+  elif tilt_y &gt; 300:
+    radio.send("BAK")
+    display.show(Image.ARROW_S)
+  elif tilt_x &lt; -300:
+    radio.send("VENSTRE")
+    display.show(Image.ARROW_W)
+  elif tilt_x &gt; 300:
+    radio.send("HOYRE")
+    display.show(Image.ARROW_E)
+  else:
+    radio.send("STOPP")
+    display.show(Image.CHESSBOARD)
+  sleep(100)</pre>
+
+    <h3>Mottaker (Bil)</h3>
+    <pre>import radio
+from microbit import *
+from BitBotXL import *
+
+radio.on()
+radio.config(channel=1)
+display.show(Image.HAPPY)
+robot = bitBotXL()
+
+while True:
+  mottak = radio.receive()
+  if mottak is not None:
+    if mottak == "FRAM":
+      robot.forward(600)
+    elif mottak == "BAK":
+      robot.backward(600)
+    elif mottak == "VENSTRE":
+      robot.left(400)
+    elif mottak == "HOYRE":
+      robot.right(400)
+    elif mottak == "STOPP":
+      robot.stop(brake=False)</pre>
+  </div>
+
+</body>
+</html>
