@@ -160,6 +160,38 @@ while True:
   sleep(100)```
   </pre>
   </div>
+  <div>
+    <h3>Mottaker (Bilen)</h3>
+    <pre>
+```
+from microbit import *
+import radio
 
+radio.on()
+
+radio.config(channel = 1, power = 6, length = 32, group=0)
+display.show(Image.TARGET)
+
+while True:
+  tilt_x = accelerometer.get_x()
+  tilt_y = accelerometer.get_y()
+  if tilt_y < -300:
+    radio.send('FRAM')
+    display.show(Image.ARROW_N)
+  elif tilt_y > 300:
+    radio.send('BAK')
+    display.show(Image.ARROW_S)
+  elif tilt_x < -300:
+    radio.send('VENSTRE')
+    display.show(Image.ARROW_W)
+  elif tilt_x > 300:
+    radio.send('HOYRE')
+    display.show(Image.ARROW_E)
+  else:
+    radio.send('STOPP')
+    display.show(Image.CHESSBOARD)
+  sleep(100)```
+  </pre>
+  </div>
 </body>
 </html>
