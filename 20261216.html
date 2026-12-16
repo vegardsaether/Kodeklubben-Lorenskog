@@ -167,30 +167,38 @@ while True:
 from microbit import *
 import radio
 
+# Bitbot
+
+def bitbot_controlMotors(dir, speed):
+  pin0.write_analog(speed)
+  pin1.write_analog(speed)
+  pin8.write_digital(dir)
+  pin12.write_digital(dir)
+
 radio.on()
 
+pin14.write_digital(0)
 radio.config(channel = 1, power = 6, length = 32, group=0)
-display.show(Image.TARGET)
+display.show(Image.HAPPY)
 
 while True:
-  tilt_x = accelerometer.get_x()
-  tilt_y = accelerometer.get_y()
-  if tilt_y < -300:
-    radio.send('FRAM')
-    display.show(Image.ARROW_N)
-  elif tilt_y > 300:
-    radio.send('BAK')
-    display.show(Image.ARROW_S)
-  elif tilt_x < -300:
-    radio.send('VENSTRE')
-    display.show(Image.ARROW_W)
-  elif tilt_x > 300:
-    radio.send('HOYRE')
-    display.show(Image.ARROW_E)
-  else:
-    radio.send('STOPP')
-    display.show(Image.CHESSBOARD)
-  sleep(100)```
+  mottak = radio.receive()
+  if mottak:
+    if mottak is not None:
+      if mottak == 'FRAM':
+        bitbot_controlMotors(0, 600)
+      elif mottak == 'BAK':
+        bitbot_controlMotors(1, 600)
+      elif mottak == 'VENSTRE':
+        pin0.write_analog(400)
+        pin8.write_digital(0)
+      elif mottak == 'HOYRE':
+        pin1.write_analog(400)
+        pin12.write_digital(0)
+      else:
+        if mottak == 'STOPP':
+          bitbot_controlMotors(0, 0)
+```
   </pre>
   </div>
 </body>
