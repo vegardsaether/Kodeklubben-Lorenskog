@@ -11,9 +11,35 @@
             allowfullscreen>
         </iframe>
     </div>
+<!-- Knapp for ekte fullskjerm -->
+<div style="max-width: 900px; margin-bottom: 8px; text-align: right;">
+    <button onclick="aapneFullskjerm()" style="background: #333; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px;">
+        ⛶ Vis i fullskjerm (Trykk Esc for å avslutte)
+    </button>
+</div>
+
+<!-- Selve presentasjonen -->
+<div id="presentasjon-boks" style="position: relative; padding-bottom: 60%; height: 0; overflow: hidden; max-width: 900px; border-radius: 8px; border: 1px solid #ccc; background: #000;">
+    <iframe 
+        src="https://1drv.ms/p/c/b1b68b97fb6759f8/IQTFakDsbHQAQZHWo5QVBkiNAQUj_S3mBchHiXW4ViBybFg?em=2&amp;wdAr=1.7777777777777777&amp;wdEaaCheck=1" frameborder="0" title="PowerPoint Viewer" 
+        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" 
+        allowfullscreen>
+    </iframe>
+</div>
+
+<script>
+function aapneFullskjerm() {
+    const boks = document.getElementById("presentasjon-boks");
+    if (boks.requestFullscreen) {
+        boks.requestFullscreen();
+    } else if (boks.webkitRequestFullscreen) { /* Safari / eldre nettlesere */
+        boks.webkitRequestFullscreen();
+    }
+}
+</script>
 
     <div class="tip-box">
-        <strong>Tips:</strong> Du kan kopiere de ferdige kodesnuttene lenger ned på denne siden hvis du vil slippe å skrive alt for hånd!
+        <strong>Tips:</strong> Jeg anbefaler at du skriver kodene selv. Det lærer du mest av. Men hvis det blir for kjedelig kan du kopiere den ferdige kodesnuttene lenger ned på denne siden.
     </div>
     <h3>Kode for heisen (kopier og lim inn i Roblox Studio)</h3>
 
