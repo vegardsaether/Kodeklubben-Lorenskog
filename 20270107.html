@@ -15,4 +15,58 @@
     <div class="tip-box">
         <strong>Tips:</strong> Du kan kopiere de ferdige kodesnuttene lenger ned på denne siden hvis du vil slippe å skrive alt for hånd!
     </div>
+    <h3>Kode for heisen (kopier og lim inn i Roblox Studio)</h3>
+
+<div style="background: #1e1e1e; color: #f8f8f2; padding: 16px; border-radius: 8px; max-width: 700px; font-family: monospace;">
+    
+    <!-- Topplinje med språk og kopier-knapp -->
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444; padding-bottom: 8px; margin-bottom: 12px;">
+        <span style="color: #aaa; font-size: 14px;">Luau (Script i sylinderen)</span>
+        <button onclick="kopierHeisKode(this)" style="background: #0077cc; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold;">
+            Kopier kode
+        </button>
+    </div>
+
+    <!-- Selve koden -->
+    <pre style="margin: 0; overflow-x: auto; font-size: 14px; line-height: 1.5;"><code id="heis-kode">local TweenService = game:GetService("TweenService")
+local tower = script.Parent
+
+local height = 10
+local speed = 8 -- studs per second
+
+local bottomCFrame = tower.CFrame
+local topCFrame = bottomCFrame + Vector3.new(0, height, 0)
+local travelTime = height / speed
+local tweenInfo = TweenInfo.new(travelTime, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut)
+
+local function moveTo(targetCFrame)
+	local tween = TweenService:Create(tower, tweenInfo, { CFrame = targetCFrame })
+	tween:Play()
+	tween.Completed:Wait()
+end
+
+while true do
+	moveTo(topCFrame)
+	task.wait(1)
+	moveTo(bottomCFrame)
+	task.wait(1)
+end</code></pre>
+
+</div>
+
+<script>
+function kopierHeisKode(knapp) {
+    const kode = document.getElementById("heis-kode").innerText;
+    navigator.clipboard.writeText(kode);
+    
+    knapp.innerText = "Kopiert!";
+    knapp.style.background = "#28a745";
+    
+    setTimeout(() => {
+        knapp.innerText = "Kopier kode";
+        knapp.style.background = "#0077cc";
+    }, 2000);
+}
+</script>
+
 </section>
