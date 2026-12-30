@@ -17,7 +17,7 @@
 </head>
 
 <section class="step-card">
-    <span class="step-badge"><H1>Kodeklubbmøte 7. januar 2027</H1></span>
+    <span class="step-badge"><H1>Lørenskog kodeklubb 7. januar 2027</H1></span>
     <p>Klikk på pilene nederst i presentasjonen for å bla gjennom stegene.</p>
     <p>Hovedside for kodeklubben: <a target="https://lorenskog-kodeklubb.pages.dev/" href="https://lorenskog-kodeklubb.pages.dev/">https://lorenskog-kodeklubb.pages.dev</a></p>
     <div class="video-wrapper">
@@ -30,7 +30,7 @@
     </div>
 
     <div class="tip-box">
-        <strong>Tips:</strong> Jeg anbefaler at du skriver kodene selv. Det lærer du mest av. Men hvis det blir for kjedelig kan du kopiere den ferdige kodesnuttene lenger ned på denne siden.
+        <strong>Tips:</strong> Jeg anbefaler at du skriver kodene selv. Det lærer du mest av. Men hvis det blir vanskelig å skrive selv kan du kopiere den ferdige kodesnuttene lenger ned på denne siden.
     </div>
     <h3>Kode for heisen (kopier og lim inn i Roblox Studio)</h3>
 
@@ -46,18 +46,18 @@
 
     <!-- Selve koden -->
     <pre style="margin: 0; overflow-x: auto; font-size: 14px; line-height: 1.5;"><code id="heis-kode">local TweenService = game:GetService("TweenService")
-local tower = script.Parent
+local elevator = script.Parent
 
 local height = 10
 local speed = 8 -- studs per second
 
-local bottomCFrame = tower.CFrame
+local bottomCFrame = elevator.CFrame
 local topCFrame = bottomCFrame + Vector3.new(0, height, 0)
 local travelTime = height / speed
 local tweenInfo = TweenInfo.new(travelTime, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut)
 
 local function moveTo(targetCFrame)
-	local tween = TweenService:Create(tower, tweenInfo, { CFrame = targetCFrame })
+	local tween = TweenService:Create(elevator, tweenInfo, { CFrame = targetCFrame })
 	tween:Play()
 	tween.Completed:Wait()
 end
